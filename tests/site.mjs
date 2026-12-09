@@ -60,7 +60,7 @@ for (const page of pages) {
   }
   assert.match(html, /<a\b[^>]*class="skip-link"[^>]*href="#main"/);
   assert.match(html, /<main\b[^>]*id="main"[^>]*tabindex="-1"/);
-  assert.equal(count(html, /<script\b/gi), ['home', 'dn42'].includes(page.current) ? 1 : 0, `${page.file} must only ship the email script where needed`);
+  assert.equal(count(html, /<script\b/gi), ['home', 'dn42'].includes(page.current) ? 2 : 1, `${page.file} must ship the ai mode script, and the email script only where needed`);
   for (const script of html.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) ?? []) {
     assert.match(script, /^<script type="module" src="\/_astro\/[^"]+\.js"><\/script>$/);
   }
@@ -160,7 +160,7 @@ assert.equal(count(dn42, /class="plate node /g), 1);
 assert.equal(count(mirrors, /class="plate address /g), 4);
 
 const outputFiles = files(output);
-assert.equal(outputFiles.filter((file) => /\.(?:js|mjs|cjs)$/.test(file)).length, 1);
+assert.equal(outputFiles.filter((file) => /\.(?:js|mjs|cjs)$/.test(file)).length, 2);
 assert.match(services, /href="https:\/\/pi\.sg\/"/);
 assert.doesNotMatch(dn42, /Oregon|us\.dn42|fe80::422|172\.20\.242\.22|fd42:4242:421::2/);
 
