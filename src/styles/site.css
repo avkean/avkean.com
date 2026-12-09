@@ -16,8 +16,7 @@
   --line: 28px;
   --reading-line: 32px;
   --display-line: 42px;
-  --ground: #080a0e;
-  --ink: #dce1e8;
+  --ground: #080a0e;  --ink: #dce1e8;
   --soft: #b3bfcd;
   --muted: #7d8ea1;
   --link: #9cb7d7;
@@ -714,4 +713,40 @@ var {
 
 a[data-email]:empty {
   display: none;
+}
+
+/* AI slop layer: blue to purple gradient glow, on while the footer #ai box is checked. */
+@media screen {
+  :root:has(#ai:checked) {
+    --g: linear-gradient(135deg, #3b82f6, #8b5cf6 60%, #d946ef);
+    --glow: 0 0 24px #6366f180, 0 0 64px #a855f740;
+    --ink: #eef0ff;
+
+    &,
+    & body {
+      background:
+        radial-gradient(60vw 50vh at 0 0, #3b82f659, #0000),
+        radial-gradient(50vw 50vh at 100% 20%, #a855f759, #0000),
+        #07051a fixed;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    & :is(.page-head h1, .page-section h2, .wordmark pre) {
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #f0abfc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: #0000;
+      filter: drop-shadow(0 0 14px #8b5cf6aa);
+    }
+
+    & :is(.intro-grid, .contact, .service-list, .network-grid, .node-note, .plate) {
+      padding: var(--s2);
+      border: 1px solid #0000;
+      border-radius: 20px;
+      background: linear-gradient(#120c2ee6, #120c2ee6) padding-box, var(--g) border-box;
+      box-shadow: var(--glow);
+      clip-path: none;
+      color: var(--ink);
+    }
+  }
 }
